@@ -1,11 +1,11 @@
 # Daily price report
 
-Generated 2026-12-13 20:20 UTC · latest snapshot 2026-12-13 20:05 UTC · 5 snapshots since 2026-12-13 15:09 UTC · 3057 products tracked
+Generated 2026-12-13 20:44 UTC · latest snapshot 2026-12-13 20:05 UTC · 5 snapshots since 2026-12-13 15:09 UTC · 3057 products tracked
 
 ## 1. Collection health
 
-- last run `20261213T200501Z`: 3221 rows, 2888 products, 130 requests, 756 s
-- previous runs: 4, median 3267 rows → **OK**
+- last run `20261213T204330Z`: 0 rows, 0 products, 5 requests, 20 s
+- previous runs: 5, median 3267 rows → **⚠ row count dropped > 20 % — check cron.log / site layout**
 
 ## 2. Since the last snapshot
 

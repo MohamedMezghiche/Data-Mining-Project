@@ -8,7 +8,7 @@ Target: `log(price_pln)`. Evaluation: 5-fold cross-validation, shuffled, seed 42
 | model             |   CV RMSE (log) |   CV MAE (log) |   CV R² |   CV R² std |   train R² |   CV MAE (PLN) |   median APE % |   overfit gap (train−CV R²) |
 |:------------------|----------------:|---------------:|--------:|------------:|-----------:|---------------:|---------------:|----------------------------:|
 | Baseline (mean)   |           1.589 |          1.24  |  -0.001 |       0.001 |      0     |        4241.98 |         80.165 |                       0.001 |
-| Ridge regression  |           1.115 |          0.832 |   0.504 |       0.056 |      0.534 |        3070.74 |         57.654 |                       0.03  |
+| Ridge regression  |           1.115 |          0.832 |   0.504 |       0.056 |      0.534 |        3070.65 |         57.652 |                       0.03  |
 | Gradient boosting |           1.082 |          0.808 |   0.533 |       0.054 |      0.606 |        2938.94 |         56.814 |                       0.073 |
 
 Selected model by CV RMSE: **Gradient boosting**.
