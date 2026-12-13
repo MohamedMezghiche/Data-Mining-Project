@@ -5,3 +5,8 @@ matplotlib
 seaborn
 jupyter
 lxml
+scikit-learn
+tabulate
+feedparser
+flask
+markdown

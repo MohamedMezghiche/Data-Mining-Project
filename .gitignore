@@ -10,3 +10,10 @@ data/raw/*
 !data/raw/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
+.idea/
+
+# keep the small CSV snapshots (needed to reproduce the analysis)
+!03_product_price_tracker/data/raw/snapshots/
+!03_product_price_tracker/data/raw/scrape_log.csv
+03_product_price_tracker/data/raw/cron.log
+03_product_price_tracker/data/processed/*.csv
