@@ -1,0 +1,31 @@
+# Cleaning report
+
+- **raw_rows**: 16289
+- **snapshots**: 5
+- **duplicates_removed**: 1678
+- **rows_without_price_dropped**: 0
+- **missing_before**:
+  - price_pln: 0
+  - min_price_pln: 0
+  - shop_count: 5178
+  - offer_count_free_shipping: 2027
+  - rating: 7759
+  - review_count: 8934
+  - recently_purchased: 0
+  - brand: 213
+  - badge: 14485
+- **invalid_ratings_set_nan**: 0
+- **price_outliers_flagged**: 40
+- **outlier_examples**:
+  - keyboards: Bechstein C234 — 610000.00 PLN
+  - keyboards: Yamaha CFX PE — 599000.00 PLN
+  - guitars: Obcinaczka do strun - Alice A2025NK — 19.99 PLN
+  - guitars: Korbka obcinaczka do strun - MOGE MG-2 — 12.00 PLN
+  - microphones: Mikrofon do Hua Mate 9 PRO LON-L29 — 5.00 PLN
+  - microphones: Mikrofon do Nokia C7 — 3.59 PLN
+  - microphones: Mikrofon do LG G3 D855 — 3.00 PLN
+  - microphones: Mikrofon do S/E T650i W800i W810i Z250i — 2.00 PLN
+- **clean_rows**: 14611
+- **unique_products**: 3057
+- **missing_after**:
+  - rating: 8934

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Data Mining Project{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">DATA MINING PROJECT</a>
+  <nav>
+    <a href="/project/01_job_listings_scraper">01 Job Listings</a>
+    <a href="/project/02_news_headlines_analyzer">02 News Headlines</a>
+    <a href="/project/03_product_price_tracker">03 Price Tracker</a>
+  </nav>
+</header>
+<main class="{% block layout %}single{% endblock %}">
+{% block content %}{% endblock %}
+</main>
+</body>
+</html>

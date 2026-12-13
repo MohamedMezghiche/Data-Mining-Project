@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ path.name }} — {{ project.title if project else "Data Mining Project" }}{% endblock %}
+{% block layout %}{{ "with-sidebar" if project else "single" }}{% endblock %}
+{% block content %}
+{% if project %}
+<aside class="sidebar">
+  <h2><a href="/project/{{ project.name }}">{{ project.title }}</a></h2>
+  {% for folder, files in groups %}
+  <h3>{{ "project root" if folder == "." else folder + "/" }}</h3>
+  <ul>
+    {% for f in files %}
+    <li><a class="{{ 'active' if f == path else '' }}" href="/view/{{ rel(f) }}">{{ f.name }}</a></li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
+</aside>
+{% endif %}
+
+<article class="content">
+  <div class="filebar">
+    <span class="path">{{ relpath }}</span>
+    <a class="btn" href="/raw/{{ relpath }}">{{ "open" if kind == "png" else "download" }}</a>
+  </div>
+
+  {% if kind == "md" %}
+    <div class="markdown">{{ html|safe }}</div>
+  {% elif kind == "csv" %}
+    {% if total_rows > preview_rows %}
+    <p class="muted">Showing the first {{ preview_rows }} of {{ total_rows }} rows — download the file for the full table.</p>
+    {% else %}
+    <p class="muted">{{ total_rows }} rows</p>
+    {% endif %}
+    <div class="tablewrap">{{ html|safe }}</div>
+  {% elif kind == "png" %}
+    <img class="figure" src="/raw/{{ relpath }}" alt="{{ path.name }}">
+  {% endif %}
+</article>
+{% endblock %}

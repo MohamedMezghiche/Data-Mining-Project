@@ -1,0 +1,59 @@
+name: Price tracker snapshot
+
+# Stage 7 (deployment) of 03_product_price_tracker: take one Ceneo snapshot every
+# hour, refresh the processed data / model / reports and commit the result.
+#
+# GitHub only runs `schedule` triggers from the workflow file on the DEFAULT branch,
+# so this file has to live on `main`. The job itself checks out TRACKER_BRANCH and
+# pushes the new data there - change TRACKER_BRANCH to `main` once the PR is merged.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: price-tracker
+  cancel-in-progress: false
+
+env:
+  TRACKER_BRANCH: main
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TRACKER_BRANCH }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install requests beautifulsoup4 lxml pandas matplotlib seaborn scikit-learn tabulate
+
+      - name: Scrape one snapshot
+        run: python 03_product_price_tracker/src/scraper.py
+
+      # The snapshot is committed even if this step fails (continue-on-error).
+      - name: Refresh processed data, model and reports
+        continue-on-error: true
+        run: |
+          for step in cleaning features tracking modeling report; do
+            python "03_product_price_tracker/src/$step.py" > /dev/null
+          done
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A 03_product_price_tracker
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "data: hourly price snapshot $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase
+          git push

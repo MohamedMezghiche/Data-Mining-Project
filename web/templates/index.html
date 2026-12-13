@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Projects</h1>
+<p class="muted">Pick a project to browse its README, reports, tables and figures. Everything is read live from the repository folders.</p>
+
+<div class="cards">
+  {% for p in projects %}
+  <a class="card" href="/project/{{ p.name }}">
+    <h2>{{ p.title }}</h2>
+    <p>{{ p.summary }}</p>
+    <span class="folder">{{ p.name }}/</span>
+  </a>
+  {% endfor %}
+</div>
+
+{% if docs %}
+<h2 class="section">Documents</h2>
+<ul class="docs">
+  {% for d in docs %}
+  <li>
+    <a href="/view/{{ rel(d) }}">{{ d.name }}</a>
+    <span class="muted">{{ d.suffix[1:] }} · {{ "%.1f"|format(d.stat().st_size / 1024) }} KB</span>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

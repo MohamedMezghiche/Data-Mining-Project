@@ -33,6 +33,18 @@ pip install -r requirements.txt
 - `04_weather_data_analysis/`: collect weather data and analyze temperature and rainfall trends.
 - `05_public_health_dashboard/`: collect public health data, perform exploratory analysis, and create visualizations.
 - `docs/`: project notes, methodology, and report materials.
+- `web/`: small Flask viewer that renders every project's reports in the browser.
+- `.github/workflows/price_tracker.yml`: hourly GitHub Actions job that collects a new price snapshot for project 03.
+
+## Web viewer
+
+Browse the READMEs, Markdown reports, CSV tables and figures of all projects from one page:
+
+```bash
+python web/app.py        # then open http://127.0.0.1:5000
+```
+
+Files are read live from the project folders, so anything the pipelines write shows up on refresh.
 
 ## Responsible data collection
 

@@ -1,0 +1,66 @@
+:root {
+  --navy: #14233e; --blue: #2d69af; --teal: #239691; --amber: #ebae4b;
+  --card: #f0f5fa; --line: #dee6ee; --text: #2a3441; --muted: #647382;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); background: #fff; }
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.muted { color: var(--muted); }
+
+.top { display: flex; align-items: center; gap: 2rem; padding: 0.7rem 1.5rem; background: var(--navy); }
+.top .brand { color: #78d2cd; font-weight: 700; letter-spacing: 0.08em; font-size: 0.85rem; }
+.top nav a { color: #d2deeb; margin-right: 1.25rem; font-size: 0.95rem; }
+.top nav a:hover { color: #fff; text-decoration: none; }
+
+main.single { max-width: 1000px; margin: 0 auto; padding: 1.5rem; }
+main.with-sidebar { display: grid; grid-template-columns: 270px 1fr; gap: 1.5rem; padding: 1.5rem; max-width: 1400px; margin: 0 auto; }
+
+h1 { color: var(--navy); margin: 0.2rem 0 0.4rem; }
+h2.section { color: var(--navy); margin-top: 2.2rem; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+.card { display: block; background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--teal); border-radius: 10px; padding: 1rem 1.2rem; color: inherit; }
+.card:nth-child(1) { border-left-color: var(--blue); }
+.card:nth-child(3) { border-left-color: var(--amber); }
+.card:hover { text-decoration: none; box-shadow: 0 4px 14px rgba(20, 35, 62, 0.12); }
+.card h2 { margin: 0 0 0.4rem; font-size: 1.1rem; color: var(--navy); }
+.card p { margin: 0 0 0.6rem; font-size: 0.92rem; }
+.card .folder { font-family: ui-monospace, monospace; font-size: 0.8rem; color: var(--muted); }
+.docs { list-style: none; padding: 0; }
+.docs li { padding: 0.35rem 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; }
+
+.sidebar { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem; align-self: start; position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; }
+.sidebar h2 { font-size: 1rem; margin: 0 0 0.6rem; }
+.sidebar h2 a { color: var(--navy); }
+.sidebar h3 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 1rem 0 0.3rem; }
+.sidebar ul { list-style: none; padding: 0; margin: 0; }
+.sidebar li a { display: block; padding: 0.2rem 0.4rem; border-radius: 5px; font-size: 0.82rem; font-family: ui-monospace, monospace; word-break: break-all; }
+.sidebar li a.active { background: var(--teal); color: #fff; }
+
+.content { min-width: 0; }
+.filebar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 0.6rem; border-bottom: 2px solid var(--teal); }
+.filebar .path { font-family: ui-monospace, monospace; font-size: 0.85rem; color: var(--muted); }
+.btn { background: var(--blue); color: #fff; padding: 0.3rem 0.8rem; border-radius: 6px; font-size: 0.85rem; }
+.btn:hover { text-decoration: none; background: var(--navy); }
+
+.markdown h1, .markdown h2, .markdown h3 { color: var(--navy); }
+.markdown h1 { font-size: 1.6rem; }
+.markdown h2 { font-size: 1.25rem; margin-top: 1.8rem; border-bottom: 1px solid var(--line); padding-bottom: 0.2rem; }
+.markdown img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; margin: 0.4rem 0; }
+.markdown pre { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 0.8rem 1rem; overflow: auto; font-size: 0.85rem; }
+.markdown code { background: var(--card); padding: 0.1rem 0.3rem; border-radius: 4px; font-size: 0.88em; }
+.markdown pre code { background: none; padding: 0; }
+.markdown blockquote { border-left: 4px solid var(--amber); margin: 0.8rem 0; padding: 0.2rem 1rem; color: var(--muted); }
+
+table.table, .markdown table { border-collapse: collapse; width: 100%; font-size: 0.88rem; margin: 0.6rem 0; }
+table.table th, .markdown th { background: var(--navy); color: #fff; text-align: left; padding: 0.4rem 0.6rem; }
+table.table td, .markdown td { padding: 0.35rem 0.6rem; border-bottom: 1px solid var(--line); }
+table.table tr:nth-child(even) td, .markdown tr:nth-child(even) td { background: #f7fafc; }
+.tablewrap { overflow: auto; }
+.figure { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+
+@media (max-width: 900px) {
+  main.with-sidebar { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+}
