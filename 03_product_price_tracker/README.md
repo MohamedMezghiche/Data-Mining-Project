@@ -35,10 +35,9 @@ Scraper options: `--categories Gitary Mikrofony`, `--max-filter-pages 10`,
 `--min-delay 4 --max-delay 7`. Report options: `--hours 24 --top 15 --min-shops 2`.
 
 Hourly collection on a machine: `5 * * * * /path/to/repo/03_product_price_tracker/run_snapshot.sh`
-(scrapes, then refreshes cleaning → features → tracking → daily report). The same job runs
-on GitHub Actions (`.github/workflows/price_tracker.yml`, hourly + manual trigger) and
-commits the new snapshot and reports to the branch set in `TRACKER_BRANCH`. Run one
-collector at a time, not both.
+(scrapes, then refreshes cleaning → features → tracking → daily report). A GitHub Actions
+version exists (`.github/workflows/price_tracker.yml`) but is disabled: Ceneo serves its
+bot-check page to GitHub's servers, so runs there return 0 rows.
 
 ## Data
 

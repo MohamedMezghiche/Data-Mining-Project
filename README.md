@@ -34,7 +34,7 @@ pip install -r requirements.txt
 - `05_public_health_dashboard/`: collect public health data, perform exploratory analysis, and create visualizations.
 - `docs/`: project notes, methodology, and report materials.
 - `web/`: small Flask viewer that renders every project's reports in the browser.
-- `.github/workflows/price_tracker.yml`: hourly GitHub Actions job that collects a new price snapshot for project 03.
+- `.github/workflows/price_tracker.yml`: hourly GitHub Actions job for project 03 (disabled — Ceneo blocks GitHub's servers; collection runs via local cron).
 
 ## Web viewer
 

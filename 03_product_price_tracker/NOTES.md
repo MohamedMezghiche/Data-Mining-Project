@@ -192,22 +192,22 @@ count and date):
 | model | CV R² | CV RMSE (log) | median APE | train − CV R² |
 |---|---|---|---|---|
 | Baseline (mean) | 0.00 | 1.59 | 80 % | 0.00 |
-| Ridge regression | 0.50 | 1.12 | 58 % | 0.03 |
-| **Gradient boosting** | **0.53** | **1.08** | 57 % | 0.07 |
-| GB + free-shipping proxy (leaky, ablation) | 0.66 | – | – | – |
+| Ridge regression | 0.51 | 1.11 | 58 % | 0.02 |
+| **Gradient boosting** | **0.54** | **1.08** | 58 % | 0.06 |
+| GB + free-shipping proxy (leaky, ablation) | 0.68 | – | – | – |
 
 - Gradient boosting is selected: best CV RMSE, small overfit gap. Half of the variance of
   log price is explained from listing metadata alone (no technical specs). The median error
   is still ~55 %, so the model is a *price-level* predictor ("a few hundred vs a few
   thousand PLN"), not a price-tag predictor — this is why residuals are used as a
   ranking signal, never as an absolute "fair price".
-- Permutation importance (held-out 20 %): `product_type` (0.39) ≫ `category` (0.20) >
-  `brand` (0.13) > `competition` (0.06); popularity, demand and rating add almost nothing.
+- Permutation importance (held-out 20 %): `product_type` (0.49) ≫ `category` (0.20) >
+  `competition` (0.13) ≈ `brand` (0.12); popularity, demand and rating add almost nothing.
   What the product *is* matters far more than how popular it is.
-- Per-category R² ranges from 0.19 (amplifiers) to 0.64 (keyboards): the model works where
+- Per-category R² ranges from 0.20 (amplifiers) to 0.63 (keyboards): the model works where
   `product_type` separates price bands well (digital piano vs keyboard vs grand) and poorly
   where one type spans a wide price range (amplifiers, microphones).
-- The leaky ablation would have reported R² = 0.66 — a 0.13 gain that is pure target
+- The leaky ablation would have reported R² = 0.68 — a 0.14 gain that is pure target
   leakage. This is the single most important lesson of the project.
 - Residual extremes are mostly **mis-categorised listings** (a piano bench typed as a piano,
   tool kits typed as guitars) and professional orchestral percussion (timpani at 60–70 k PLN
@@ -231,14 +231,15 @@ count and date):
 - **Monitoring**: `scrape_log.csv` (requests, rows, unique products, duration, warnings per
   run) and the *Collection health* section of the daily report. A run with far fewer rows
   than usual, or a jump in warnings, signals a site change or blocking; a missing hourly
-  snapshot signals a machine/cron problem (seen once when the laptop suspended).
+  snapshot signals a machine/cron problem (4 runs missed so far while the laptop slept).
 - **GitHub Actions** (`.github/workflows/price_tracker.yml`): the same hourly job on
   GitHub's runners (scrape → refresh → retrain → commit), so collection does not depend on
   the laptop being awake. Catch: `schedule` triggers only fire from the workflow file on the
   default branch, so the file lives on `main` and checks out / pushes to the project branch
-  (`TRACKER_BRANCH`). Datacenter IPs may be blocked by Ceneo — the first manual run tells.
-  Only one collector should run at a time (cron *or* Actions), otherwise `scrape_log.csv`
-  and the reports conflict on pull.
+  (`TRACKER_BRANCH`). **Result: blocked.** The first run (13 Dec, 20:43 UTC) got Ceneo's
+  bot-check page on every request and wrote a 0-row snapshot — datacenter IPs are treated as
+  bots. We do not bypass bot checks, so the workflow is disabled in GitHub and collection
+  stays on the laptop cron. The empty snapshot and its log row were removed.
 - **Web viewer** (`web/app.py`): small Flask page that renders every project's README,
   reports, CSVs and figures live from the repository folders.
 - Possible next steps: retrain weekly as more snapshots accumulate, extend tracking to
